@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>Joyhappy · 心芽</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 桌面预览时把手机屏塞进一个 "phone frame" 里,移动端全屏铺满 -->
+  <div class="phone-frame">
+    <div class="phone-screen">
+
+      <!-- 状态栏(仿真) -->
+      <div class="status-bar">
+        <span>9:41</span>
+        <span class="status-icons">•••• 📶 🔋</span>
+      </div>
+
+      <!-- 页面容器,同一时刻只显示一个 .page.active -->
+      <div id="stage" class="stage">
+
+        <!-- ============ 启动页 ============ -->
+        <section class="page page-welcome active" data-page="welcome">
+          <div class="welcome-inner">
+            <div class="mascot">🐰</div>
+            <div class="w-title">Welcome to</div>
+            <div class="w-brand">Joyhappy</div>
+            <div class="w-slogan">心芽陪你慢慢长出力量,<br/>找回内心的平静与希望</div>
+            <button class="cta" data-nav="chat">来和心芽聊聊天吧~</button>
+          </div>
+        </section>
+
+        <!-- ============ AI 对话 ============ -->
+        <section class="page page-chat" data-page="chat">
+          <header class="app-header">
+            <div class="hd-left">
+              <div class="hd-avatar">🐰</div>
+              <div>
+                <div class="hd-name">心芽</div>
+                <div class="hd-status">在线...</div>
+              </div>
+            </div>
+            <div class="hd-actions">
+              <div class="ico-btn">📞</div>
+              <div class="ico-btn">🎥</div>
+            </div>
+          </header>
+
+          <div id="chat-list" class="chat-list"></div>
+
+          <div class="input-bar">
+            <input id="chat-input" class="input-field" placeholder="请输入..." />
+            <div class="input-icon">🎤</div>
+            <button id="send-btn" class="send-btn">➤</button>
+          </div>
+        </section>
+
+        <!-- ============ 药品商详 ============ -->
+        <section class="page page-drug" data-page="drug">
+          <header class="app-header sub">
+            <div class="back" data-nav="chat">‹</div>
+            <div class="hd-name">药品详情</div>
+            <div class="hd-actions"><div class="ico-btn">⋯</div></div>
+          </header>
+          <div class="scroll">
+            <div class="drug-banner">
+              <div class="drug-emoji">💊</div>
+              <div class="drug-price-tag">¥21</div>
+            </div>
+            <div class="card-block">
+              <div class="drug-name"><span class="tag-red">[开克]</span> 盐酸氟西汀片</div>
+              <div class="drug-spec">规格:10mg 14片/盒 · 处方药</div>
+              <div class="drug-row"><span class="rl">选择</span><span class="rv">已选:[开克] 盐酸氟西汀片,1件 ›</span></div>
+              <div class="drug-row"><span class="rl">物流</span><span class="rv"><span class="hi">现货</span> 配送至北京市海淀区 · 预计 18:00 送达 ›</span></div>
+              <div class="drug-row"><span class="rl">服务</span><span class="rv">本产品由广西乐乐弘大技术有限公司平台提供</span></div>
+              <div class="drug-row"><span class="rl">保障</span><span class="rv">不支持7天无理由退货</span></div>
+            </div>
+            <div class="card-block">
+              <div class="review-title">评价 (20万+)</div>
+              <div class="review-tags">
+                <span class="review-tag">发货快 837</span>
+                <span class="review-tag">效果满意 465</span>
+                <span class="review-tag">性价比高 436</span>
+              </div>
+              <div class="review-user">刘**一</div>
+              <div class="review-content">这款药很好用,盐酸氟西汀片。</div>
+            </div>
+            <div style="height: 120px"></div>
+          </div>
+          <div class="buy-bar">
+            <div class="buy-icon">🛒</div>
+            <div class="buy-icon">⭐</div>
+            <button class="btn-cart" data-toast="已加入购物车">加入购物车</button>
+            <button class="btn-buy" data-toast="下单流程待接入">立即购买</button>
+          </div>
+        </section>
+
+        <!-- ============ 咨询师列表 ============ -->
+        <section class="page page-counselor" data-page="counselor">
+          <header class="app-header sub">
+            <div class="back" data-nav="chat">‹</div>
+            <div class="hd-name">选择咨询师</div>
+            <div class="hd-actions"><div class="ico-btn">🔍</div></div>
+          </header>
+          <div class="filter-bar" id="c-tabs"></div>
+          <div class="scroll" id="c-list"></div>
+        </section>
+
+        <!-- ============ 医院挂号 ============ -->
+        <section class="page page-appt" data-page="appt">
+          <header class="app-header sub">
+            <div class="back" data-nav="chat">‹</div>
+            <div class="hd-name">预约挂号</div>
+            <div class="hd-actions"></div>
+          </header>
+          <div class="scroll">
+            <div class="appt-banner">
+              <div class="appt-title">门诊加号</div>
+              <div class="appt-sub">全国三甲精神科医生可预约的加号</div>
+              <div class="appt-count">已帮助3万+ 患者成功约到号诊</div>
+            </div>
+            <div class="dept-bar" id="d-tabs"></div>
+            <div class="sub-filter">
+              <span>全部 ⌄</span><span>科室 ⌄</span><span>医生 ⌄</span><span>时间 ⌄</span>
+            </div>
+            <div id="d-list"></div>
+          </div>
+        </section>
+
+        <!-- ============ 社区占位 ============ -->
+        <section class="page page-plc" data-page="community">
+          <div class="plc"><div class="plc-emoji">🌱</div><div class="plc-title">社区</div><div class="plc-sub">同伴的力量,让你不再孤单<br/>(社区 &amp; 直播模块待接入)</div></div>
+        </section>
+
+        <!-- ============ 消息占位 ============ -->
+        <section class="page page-plc" data-page="messages">
+          <div class="plc"><div class="plc-emoji">💌</div><div class="plc-title">消息</div><div class="plc-sub">赞 · 新增关注 · 评论<br/>(消息模块待接入)</div></div>
+        </section>
+
+        <!-- ============ 我的 ============ -->
+        <section class="page page-me" data-page="me">
+          <div class="scroll">
+            <div class="me-head">
+              <div class="me-avatar">🐰</div>
+              <div class="me-name">十七</div>
+            </div>
+            <div class="me-menu" id="me-menu"></div>
+            <div class="me-logout">退出登录</div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- TabBar -->
+      <nav class="tabbar" id="tabbar">
+        <div class="tab active" data-nav="chat"><span class="ti">💬</span><span>对话</span></div>
+        <div class="tab" data-nav="community"><span class="ti">🌱</span><span>社区</span></div>
+        <div class="tab" data-nav="messages"><span class="ti">💌</span><span>消息</span></div>
+        <div class="tab" data-nav="me"><span class="ti">👤</span><span>我的</span></div>
+      </nav>
+
+      <div id="toast" class="toast"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
